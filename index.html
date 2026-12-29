@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Memory — подбор смеси пигментов</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Подключаем библиотеку для работы с цветом -->
+  <script src="https://cdn.jsdelivr.net/npm/chroma-js@2.4.2/chroma.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Color Memory</h1>
+    <nav>
+      <button id="tab-capture" class="tab active">Подбор цвета</button>
+      <button id="tab-library" class="tab">Библиотека</button>
+      <button id="tab-gallery" class="tab">Галерея</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Экран 1: загрузка фото и подбор -->
+    <section id="screen-capture" class="screen active">
+      <label class="upload-label">
+        Загрузить фото палитры
+        <input type="file" id="file-input" accept="image/*" hidden>
+      </label>
+
+      <div id="image-area" class="hidden">
+        <p>Кликните по фото, чтобы выбрать цвет</p>
+        <canvas id="photo-canvas"></canvas>
+      </div>
+
+      <div id="result-area" class="hidden">
+        <div class="picked-row">
+          <div id="picked-swatch"></div>
+          <div id="picked-info"></div>
+        </div>
+        <div id="recipe-area"></div>
+        <button id="btn-save">Сохранить в библиотеку</button>
+      </div>
+    </section>
+        <!-- Экран 3: Галерея -->
+    <section id="screen-gallery" class="screen">
+        <h2>Вдохновение</h2>
+        <p style="color: #aaa; margin-bottom: 20px;">Нажмите на кнопку под картиной, чтобы получить готовые рецепты красок.</p>
+        <div id="gallery-container" class="gallery-grid"></div>
+    </section>
+
+    <!-- Экран 2: библиотека -->
+    <section id="screen-library" class="screen">
+      <h2>Сохранённые цвета</h2>
+      <div id="library-grid" class="library-grid"></div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
